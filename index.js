@@ -1,10 +1,14 @@
 import express from 'express';
 import pg from 'pg';
 import cron from 'node-cron';
+import cors from 'cors';
 
 const { Pool } = pg;
 const app = express();
 const PORT = process.env.PORT || 3001;
+
+// Enable CORS for all origins
+app.use(cors());
 
 // Database connection
 const pool = new Pool({
@@ -52,7 +56,6 @@ async function syncData() {
   console.log('🔄 Starting sync...');
   
   try {
-    // Fetch from Cloudflare Worker (or proxy if configured)
     const workerUrl = process.env.CLOUDFLARE_WORKER_URL || 'https://classbento-scraper.felixhugmun.workers.dev/manchester';
     const response = await fetch(workerUrl);
     const data = await response.json();
